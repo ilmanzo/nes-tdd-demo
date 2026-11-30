@@ -1,0 +1,4 @@
+*.nes
+*.nes.elf
+*.mlb
+tests/out/
