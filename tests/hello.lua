@@ -1,7 +1,7 @@
 local T = dofile((os.getenv("ROOT") or ".") .. "/tests/lib.lua")
 
 local function printable(s)
-  return (s:gsub("[%z\1-\31\127-\255]", function(c)
+  return (s:gsub("[^ -~]", function(c)
     return string.format("\\x%02x", c:byte())
   end))
 end
