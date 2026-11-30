@@ -1,19 +1,15 @@
 # nes-tdd-demo
 
-Minimal NES C project built with llvm-mos (NROM) and Mesen2 headless Lua tests.
+Companion code for the blog series *Test-driven NES development*: an NES game in C (llvm-mos, neslib/nesdoug), written test-first with Lua tests running headless in Mesen2.
 
-## Build and Test
+This branch is only an index. Each chapter is a branch, and each branch builds on the previous one: check one out to see the code at that point of the series.
+
+| Chapter | Branch | Topic |
+|---|---|---|
+| Part 1 | [`part-1`](https://github.com/ilmanzo/nes-tdd-demo/tree/part-1) | Project setup, test harness, first RED test |
 
 ```bash
-make podman
-make test
+git clone -b part-1 https://github.com/ilmanzo/nes-tdd-demo
 ```
 
-## Expected RED Output
-
-```
-FAIL: nametable row 14 col 12 expected "HELLO" got "\x00\x00\x00\x00\x00"
-1 checks, 1 failed
-1 FAILED
-RED: tests/hello.lua has failing checks
-```
+New chapters are added here as they are published.
