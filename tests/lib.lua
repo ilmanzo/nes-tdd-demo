@@ -65,6 +65,17 @@ function T.nt_text(col, row, len)
   return table.concat(c)
 end
 
+local function printable(s)
+  return (s:gsub("[^ -~]", function(c)
+    return string.format("\\x%02x", c:byte())
+  end))
+end
+
+function T.check_text(col, row, expected)
+  local got = T.nt_text(col, row, #expected)
+  T.check(got == expected, string.format('FAIL: nametable row %d col %d expected "%s" got "%s"', row, col, expected, printable(got)))
+end
+
 function T.shot(name)
   local f = io.open(ROOT .. "/tests/out/" .. name .. ".png", "wb")
   if f then f:write(emu.takeScreenshot()); f:close() end
