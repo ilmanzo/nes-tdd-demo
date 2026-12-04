@@ -3,13 +3,13 @@ CFLAGS = -Oz -flto -ffunction-sections -fdata-sections -Isrc
 LDFLAGS = -flto -Wl,--gc-sections -Wl,--print-memory-usage -lneslib -lnesdoug
 TARGET = nes-tdd-demo.nes
 
-SRCS = $(wildcard src/*.c)
+SRCS = $(wildcard src/*.c src/*.s)
 HEADERS = $(wildcard src/*.h)
 
 MESEN ?= $(HOME)/.local/opt/mesen2/Mesen
 MESEN_PRELOAD ?= /usr/lib64/libstdc++.so.6
 
-TESTS = tests/hello.lua
+TESTS = tests/hello.lua tests/font.lua tests/hello_again.lua
 
 all: $(TARGET)
 

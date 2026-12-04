@@ -10,6 +10,9 @@ static const unsigned char palette[16] = {
 
 int main(void) {
     pal_bg(palette);
+    ppu_off();
+    vram_adr(NTADR_A(12, 14));
+    vram_write("HELLO", 5);
     ppu_on_all();
 
     while (1) {
