@@ -8,11 +8,16 @@ static const unsigned char palette[16] = {
     0x0f, 0x09, 0x19, 0x29
 };
 
+static void greet(unsigned char col, unsigned char row) {
+    vram_adr(NTADR_A(col, row));
+    vram_write("HELLO", 5);
+}
+
 int main(void) {
     pal_bg(palette);
     ppu_off();
-    vram_adr(NTADR_A(12, 14));
-    vram_write("HELLO", 5);
+    greet(12, 14);
+    greet(4, 6);
     ppu_on_all();
 
     while (1) {
