@@ -9,7 +9,7 @@ HEADERS = $(wildcard src/*.h)
 MESEN ?= $(HOME)/.local/opt/mesen2/Mesen
 MESEN_PRELOAD ?= /usr/lib64/libstdc++.so.6
 
-TESTS = tests/hello.lua tests/font.lua tests/hello_again.lua
+TESTS = tests/hello.lua tests/font.lua tests/hello_again.lua tests/sprite.lua
 
 all: $(TARGET)
 
