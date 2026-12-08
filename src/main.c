@@ -13,6 +13,10 @@ static void greet(unsigned char col, unsigned char row) {
     vram_write("HELLO", 5);
 }
 
+static unsigned char pad;
+static unsigned char player_x = 120;
+static unsigned char player_y = 112;
+
 int main(void) {
     pal_bg(palette);
     pal_spr(palette);
@@ -23,8 +27,15 @@ int main(void) {
 
     while (1) {
         ppu_wait_nmi();
+        pad = pad_poll(0);
+        if (pad & PAD_RIGHT) {
+            player_x++;
+        }
+        if (pad & PAD_LEFT) {
+            player_x--;
+        }
         oam_clear();
-        oam_spr(120, 112, 64, 0);
+        oam_spr(player_x, player_y, 64, 0);
     }
 
     return 0;
