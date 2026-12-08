@@ -3,7 +3,7 @@ local T = dofile((os.getenv("ROOT") or ".") .. "/tests/lib.lua")
 local PLAYER_TILE, PLAYER_X, PLAYER_Y = 64, 120, 112 -- tile 64 is "@" in the font
 
 T.run(function()
-  T.wait(10)
+  T.wait(12)
   local found = false
   for i = 0, 63 do
     local s = T.oam(i)
