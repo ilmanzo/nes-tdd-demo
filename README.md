@@ -1,6 +1,6 @@
 # nes-tdd-demo
 
-Companion code for the blog post [Test-driven NES development (4): the d-pad moves it](https://ilmanzo.github.io/post/test-driven-nes-development-part-4/).
+Companion code for the blog post [Test-driven NES development (4): moving the sprite](https://ilmanzo.github.io/post/test-driven-nes-development-part-4/).
 
 Minimal NES C project built with llvm-mos (NROM) and Mesen2 headless Lua tests.
 
