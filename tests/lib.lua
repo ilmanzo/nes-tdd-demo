@@ -71,6 +71,26 @@ local function printable(s)
   end))
 end
 
+function T.oam(i)
+  local base = (i or 0) * 4
+  return {
+    y = emu.read(base, T.OAM),
+    tile = emu.read(base + 1, T.OAM),
+    attr = emu.read(base + 2, T.OAM),
+    x = emu.read(base + 3, T.OAM),
+  }
+end
+
+function T.oam(i)
+  local base = (i or 0) * 4
+  return {
+    y = emu.read(base, T.OAM),
+    tile = emu.read(base + 1, T.OAM),
+    attr = emu.read(base + 2, T.OAM),
+    x = emu.read(base + 3, T.OAM),
+  }
+end
+
 function T.check_text(col, row, expected)
   local got = T.nt_text(col, row, #expected)
   T.check(got == expected, string.format('FAIL: nametable row %d col %d expected "%s" got "%s"', row, col, expected, printable(got)))

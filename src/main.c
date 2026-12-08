@@ -1,5 +1,6 @@
 #include <neslib.h>
 #include <nesdoug.h>
+#include "player.h"
 
 static const unsigned char palette[16] = {
     0x0f, 0x00, 0x10, 0x30,
@@ -14,8 +15,6 @@ static void greet(unsigned char col, unsigned char row) {
 }
 
 static unsigned char pad;
-static unsigned char player_x = 120;
-static unsigned char player_y = 112;
 
 int main(void) {
     pal_bg(palette);
@@ -23,19 +22,15 @@ int main(void) {
     ppu_off();
     greet(12, 14);
     greet(4, 6);
+    player_init();
     ppu_on_all();
 
     while (1) {
         ppu_wait_nmi();
         pad = pad_poll(0);
-        if (pad & PAD_RIGHT) {
-            player_x++;
-        }
-        if (pad & PAD_LEFT) {
-            player_x--;
-        }
+        player_update(pad);
         oam_clear();
-        oam_spr(player_x, player_y, 64, 0);
+        player_draw();
     }
 
     return 0;

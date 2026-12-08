@@ -1,6 +1,6 @@
 # nes-tdd-demo
 
-Companion code for the blog post [Test-driven NES development (3): the sprite appears](https://ilmanzo.github.io/post/test-driven-nes-development-part-3/).
+Companion code for the blog post [Test-driven NES development (4): the d-pad moves it](https://ilmanzo.github.io/post/test-driven-nes-development-part-4/).
 
 Minimal NES C project built with llvm-mos (NROM) and Mesen2 headless Lua tests.
 
@@ -11,7 +11,7 @@ make podman
 make test
 ```
 
-## Expected RED Output (part 3)
+## Expected Test Output (part 4)
 
 ```
 == tests/hello.lua
@@ -20,7 +20,9 @@ PASS: nametable row 14 col 12 expected "HELLO" got "HELLO"
 ALL PASSED
 == tests/font.lua
 PASS: pattern tile "H" (72) expected lit pixels, got 14 non-zero bytes
-...
+PASS: pattern tile "E" (69) expected lit pixels, got 14 non-zero bytes
+PASS: pattern tile "L" (76) expected lit pixels, got 14 non-zero bytes
+PASS: pattern tile "O" (79) expected lit pixels, got 14 non-zero bytes
 4 checks, 0 failed
 ALL PASSED
 == tests/hello_again.lua
@@ -28,10 +30,15 @@ PASS: nametable row 6 col 4 expected "HELLO" got "HELLO"
 1 checks, 0 failed
 ALL PASSED
 == tests/sprite.lua
-FAIL: sprite expected tile 64 at x=120 y=112, OAM entry 0 is y=0 tile=0 x=0
-1 checks, 1 failed
-1 FAILED
-RED: tests/sprite.lua has failing checks
+PASS: sprite expected tile 64 at x=120 y=112, OAM entry 0 is y=112 tile=64 x=120
+1 checks, 0 failed
+ALL PASSED
+== tests/movement.lua
+PASS: initial sprite x expected 120 got 120
+PASS: sprite x expected 130 after moving right, got 130 (was 120)
+PASS: sprite x expected 125 after moving left, got 125 (was 130)
+3 checks, 0 failed
+ALL PASSED
 ```
 
 ## Font
