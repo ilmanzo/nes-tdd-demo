@@ -15,6 +15,7 @@ static void greet(unsigned char col, unsigned char row) {
 
 int main(void) {
     pal_bg(palette);
+    pal_spr(palette);
     ppu_off();
     greet(12, 14);
     greet(4, 6);
@@ -22,6 +23,8 @@ int main(void) {
 
     while (1) {
         ppu_wait_nmi();
+        oam_clear();
+        oam_spr(120, 112, 64, 0);
     }
 
     return 0;
